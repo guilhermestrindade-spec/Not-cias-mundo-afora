@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#101c36">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Central Mundial</title>
+
+<style>
+:root {
+  --bg:#0b1428;
+  --panel:#14223d;
+  --panel2:#1b2d4d;
+  --blue:#2563eb;
+  --blue2:#3b82f6;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --green:#22c55e;
+  --red:#ef4444;
+  --yellow:#f59e0b;
+  --border:#293b5a;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  padding-bottom:85px;
+  min-height:100vh;
+}
+
+button,input,select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+  border:0;
+}
+
+.app-header {
+  background:#101c36;
+  padding:18px 16px 14px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  border-bottom:1px solid var(--border);
+}
+
+.header-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.logo-area h1 {
+  font-size:21px;
+  letter-spacing:1px;
+  font-weight:800;
+}
+
+.logo-area p {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
+  letter-spacing:1.5px;
+}
+
+.connection {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:var(--panel2);
+  padding:8px 10px;
+  border-radius:20px;
+  font-size:11px;
+}
+
+.connection-dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--yellow);
+}
+
+.connection.online .connection-dot {
+  background:var(--green);
+}
+
+.connection.offline .connection-dot {
+  background:var(--red);
+}
+
+.header-date {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:12px;
+}
+
+main {
+  padding:15px;
+  max-width:850px;
+  margin:auto;
+}
+
+.page {
+  display:none;
+  animation:fade .2s ease;
+}
+
+.page.active {
+  display:block;
+}
+
+@keyframes fade {
+  from {opacity:0;transform:translateY(5px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.section-title {
+  font-size:18px;
+  font-weight:700;
+  margin:8px 0 14px;
+}
+
+.section-subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:-8px;
+  margin-bottom:14px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:15px;
+  margin-bottom:13px;
+}
+
+.card-title {
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.badge {
+  display:inline-block;
+  border-radius:20px;
+  padding:5px 8px;
+  font-size:9px;
+  font-weight:bold;
+  background:#263b5e;
+  color:#bfdbfe;
+}
+
+.badge.green {
+  background:#123c2a;
+  color:#86efac;
+}
+
+.badge.red {
+  background:#4b2028;
+  color:#fca5a5;
+}
+
+.badge.yellow {
+  background:#493817;
+  color:#fde68a;
+}
+
+.badge.blue {
+  background:#1e3a8a;
+  color:#bfdbfe;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.market-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:13px;
+  min-width:0;
+}
+
+.market-name {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:bold;
+  margin-bottom:9px;
+}
+
+.market-value {
+  font-size:20px;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+
+.market-change {
+  font-size:11px;
+  margin-top:7px;
+}
+
+.positive {color:var(--green)}
+.negative {color:#f87171}
+.neutral {color:var(--muted)}
+
+.action-button {
+  background:var(--blue);
+  color:white;
+  padding:11px 14px;
+  border-radius:9px;
+  font-weight:bold;
+  font-size:12px;
+}
+
+.action-button:active {
+  transform:scale(.98);
+}
+
+.secondary-button {
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:10px 13px;
+  border-radius:9px;
+  font-size:12px;
+}
+
+.refresh-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:10px 0 14px;
+}
+
+.small-text {
+  font-size:10px;
+  color:var(--muted);
+}
+
+.status-text {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.divider {
+  border:0;
+  border-top:1px solid var(--border);
+  margin:13px 0;
+}
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:100;
+  background:#101c36;
+  border-top:1px solid var(--border);
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+}
+
+.nav-button {
+  background:transparent;
+  color:var(--muted);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-size:9px;
+  padding:5px 1px;
+}
+
+.nav-button .nav-icon {
+  font-size:20px;
+}
+
+.nav-button.active {
+  color:#60a5fa;
+  font-weight:bold;
+}
+
+.loading {
+  color:var(--muted);
+  font-size:12px;
+  padding:12px 0;
+}
+
+.error-message {
+  color:#fca5a5;
+  font-size:11px;
+  line-height:1.5;
+}
+
+.empty-message {
+  color:var(--muted);
+  font-size:12px;
+  padding:18px 5px;
+  text-align:center;
+}
+
+</style>
+</head>
+<style>
+/* NOTÍCIAS */
+
+.news-item {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
+  margin-bottom:10px;
+}
+
+.news-category {
+  font-size:9px;
+  color:#60a5fa;
+  font-weight:bold;
+  text-transform:uppercase;
+  margin-bottom:7px;
+}
+
+.news-item h3 {
+  font-size:14px;
+  line-height:1.4;
+  margin-bottom:8px;
+}
+
+.news-item p {
+  color:#bdc9db;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.news-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+
+.news-link {
+  color:#60a5fa;
+  font-size:11px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.news-filter {
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding-bottom:10px;
+}
+
+.filter-button {
+  white-space:nowrap;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--muted);
+  border-radius:20px;
+  padding:8px 12px;
+  font-size:11px;
+}
+
+.filter-button.active {
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+}
+
+/* PETRÓLEO */
+
+.oil-highlight {
+  background:linear-gradient(135deg,#17345c,#14223d);
+  border:1px solid #31527c;
+  border-radius:14px;
+  padding:17px;
+  margin-bottom:13px;
+}
+
+.oil-highlight h3 {
+  color:#bfdbfe;
+  font-size:12px;
+  margin-bottom:10px;
+}
+
+.oil-price {
+  font-size:30px;
+  font-weight:800;
+}
+
+.oil-description {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:7px;
+}
+
+/* FORMULÁRIOS */
+
+.form-group {
+  margin-bottom:14px;
+}
+
+.form-group label {
+  display:block;
+  color:#cbd5e1;
+  font-size:11px;
+  margin-bottom:7px;
+}
+
+.form-group input,
+.form-group select {
+  width:100%;
+  padding:12px;
+  border-radius:9px;
+  background:#0c1930;
+  color:white;
+  border:1px solid var(--border);
+  outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color:var(--blue2);
+}
+
+/* GRÁFICOS */
+
+.chart-container {
+  height:220px;
+  position:relative;
+  width:100%;
+}
+
+canvas {
+  width:100%;
+  height:100%;
+}
+
+/* TECNOLOGIA */
+
+.tech-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:10px;
+}
+
+.tech-card h3 {
+  font-size:14px;
+  margin-bottom:7px;
+}
+
+.tech-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
+
+/* FAVORITOS E CONFIGURAÇÕES */
+
+.setting-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.setting-row strong {
+  font-size:12px;
+}
+
+.setting-row span {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.toggle {
+  width:42px;
+  height:23px;
+  appearance:none;
+  background:#475569;
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+}
+
+.toggle:checked {
+  background:var(--blue);
+}
+
+.toggle:before {
+  content:"";
+  width:17px;
+  height:17px;
+  background:white;
+  position:absolute;
+  top:3px;
+  left:3px;
+  border-radius:50%;
+  transition:.2s;
+}
+
+.toggle:checked:before {
+  left:22px;
+}
+
+@media(min-width:600px) {
+  main {
+    padding:22px;
+  }
+
+  .grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .bottom-nav {
+    max-width:850px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:14px 14px 0 0;
+  }
+}
+
+</style>
+
+<body>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="logo-area">
+      <h1>🌐 CENTRAL MUNDIAL</h1>
+      <p>NOTÍCIAS • MERCADOS • TECNOLOGIA</p>
+    </div>
+
+    <div class="connection" id="connectionStatus">
+      <span class="connection-dot"></span>
+      <span id="connectionText">Verificando</span>
+    </div>
+  </div>
+
+  <div class="header-date" id="currentDate">
+    Carregando data...
+  </div>
+</header>
+
+<main>
+
+<!-- INÍCIO -->
+
+<section class="page active" id="page-home">
+
+  <h2 class="section-title">Visão geral</h2>
+  <p class="section-subtitle">
+    Acompanhe os principais indicadores e acontecimentos mundiais.
+  </p>
+
+  <div class="refresh-row">
+    <span class="small-text" id="lastUpdate">
+      Aguardando primeira atualização
+    </span>
+    <button class="action-button" onclick="refreshAll()">
+      ↻ Atualizar
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      💱 Câmbio internacional
+      <span class="badge green">Consulta automática</span>
+    </div>
+
+    <div class="grid" id="homeCurrencies">
+      <div class="market-card">
+        <div class="market-name">DÓLAR AMERICANO</div>
+        <div class="market-value" id="homeUSD">--</div>
+        <div class="market-change neutral" id="changeUSD">Aguardando dados</div>
+      </div>
+
+      <div class="market-card">
+        <div class="market-name">EURO</div>
+        <div class="market-value" id="homeEUR">--</div>
+        <div class="market-change neutral" id="changeEUR">Aguardando dados</div>
+      </div>
+
+      <div class="market-card">
+        <div class="market-name">PESO ARGENTINO</div>
+        <div class="market-value" id="homeARS">--</div>
+        <div class="market-change neutral" id="changeARS">Aguardando dados</div>
+      </div>
+
+      <div class="market-card">
+        <div class="market-name">YUAN CHINÊS</div>
+        <div class="market-value" id="homeCNY">--</div>
+        <div class="market-change neutral" id="changeCNY">Aguardando dados</div>
+      </div>
+
+      <div class="market-card">
+        <div class="market-name">IENE JAPONÊS</div>
+        <div class="market-value" id="homeJPY">--</div>
+        <div class="market-change neutral" id="changeJPY">Aguardando dados</div>
+      </div>
+    </div>
+
+    <p class="status-text" style="margin-top:12px" id="currencyStatus">
+      Os valores serão consultados automaticamente pela internet.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      🛢️ Mercado internacional de petróleo
+      <span class="badge yellow">Commodities</span>
+    </div>
+
+    <div class="grid">
+      <div class="market-card">
+        <div class="market-name">BRENT</div>
+        <div class="market-value" id="homeBrent">--</div>
+        <div class="market-change neutral">USD / barril</div>
+      </div>
+
+      <div class="market-card">
+        <div class="market-name">WTI</div>
+        <div class="market-value" id="homeWTI">--</div>
+        <div class="market-change neutral">USD / barril</div>
+      </div>
+    </div>
+
+    <p class="status-text" id="oilStatus" style="margin-top:12px">
+      Configure uma fonte de dados para consultar o petróleo.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      📰 Notícias importantes
+      <span class="badge blue">Últimas notícias</span>
+    </div>
+
+    <div id="homeNews">
+      <div class="empty-message">
+        As notícias serão carregadas quando a conexão com a fonte estiver disponível.
+      </div>
+    </div>
+
+    <button class="secondary-button" onclick="showPage('news')">
+      Ver todas as notícias →
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Resumo do mercado</div>
+    <p class="status-text" id="marketSummary">
+      Aguardando informações atualizadas para gerar o resumo.
+    </p>
+  </div>
+
+</section>
+
+<!-- MOEDAS -->
+
+<section class="page" id="page-currency">
+
+  <h2 class="section-title">💱 Cotações de moedas</h2>
+  <p class="section-subtitle">
+    Valores de referência em reais brasileiros.
+  </p>
+
+  <div class="refresh-row">
+    <span class="small-text">Moedas internacionais</span>
+    <button class="action-button" onclick="loadCurrencies()">
+      ↻ Atualizar
+    </button>
+  </div>
+
+  <div class="grid">
+    <div class="market-card">
+      <div class="market-name">🇺🇸 DÓLAR (USD)</div>
+      <div class="market-value" id="currencyUSD">--</div>
+      <div class="market-change" id="currencyChangeUSD">--</div>
+    </div>
+
+    <div class="market-card">
+      <div class="market-name">🇪🇺 EURO (EUR)</div>
+      <div class="market-value" id="currencyEUR">--</div>
+      <div class="market-change" id="currencyChangeEUR">--</div>
+    </div>
+
+    <div class="market-card">
+      <div class="market-name">🇦🇷 PESO (ARS)</div>
+      <div class="market-value" id="currencyARS">--</div>
+      <div class="market-change" id="currencyChangeARS">--</div>
+    </div>
+
+    <div class="market-card">
+      <div class="market-name">🇨🇳 YUAN (CNY)</div>
+      <div class="market-value" id="currencyCNY">--</div>
+      <div class="market-change" id="currencyChangeCNY">--</div>
+    </div>
+
+    <div class="market-card">
+      <div class="market-name">🇯🇵 IENE (JPY)</div>
+      <div class="market-value" id="currencyJPY">--</div>
+      <div class="market-change" id="currencyChangeJPY">--</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="card-title">Informações sobre o câmbio</div>
+    <p class="status-text">
+      As cotações representam valores de referência do mercado.
+      Não equivalem necessariamente ao preço de compra de papel-moeda,
+      cartão, turismo ou operação bancária.
+    </p>
+    <hr class="divider">
+    <p class="status-text" id="currencyUpdated">
+      Última consulta: ainda não realizada.
+    </p>
+  </div>
+
+</section>
+<!-- PETRÓLEO -->
+
+<section class="page" id="page-oil">
+
+  <h2 class="section-title">🛢️ Petróleo mundial</h2>
+  <p class="section-subtitle">
+    Referências internacionais e mercado de energia.
+  </p>
+
+  <div class="refresh-row">
+    <span class="small-text">Valores em dólares por barril</span>
+    <button class="action-button" onclick="loadOil()">
+      ↻ Atualizar
+    </button>
+  </div>
+
+  <div class="oil-highlight">
+    <h3>BRENT — MAR DO NORTE</h3>
+    <div class="oil-price" id="oilBrent">--</div>
+    <div class="oil-description" id="oilBrentChange">
+      Aguardando cotação real
+    </div>
+  </div>
+
+  <div class="oil-highlight">
+    <h3>WTI — ESTADOS UNIDOS</h3>
+    <div class="oil-price" id="oilWTI">--</div>
+    <div class="oil-description" id="oilWTIChange">
+      Aguardando cotação real
+    </div>
+  </div>
+
+  <h3 class="section-title" style="font-size:15px">
+    Outras referências internacionais
+  </h3>
+
+  <div class="grid">
+    <div class="market-card">
+      <div class="market-name">DUBAI</div>
+      <div class="market-value" id="oilDubai">--</div>
+      <div class="market-change neutral">Oriente Médio</div>
+    </div>
+
+    <div class="market-card">
+      <div class="market-name">OMAN</div>
+      <div class="market-value" id="oilOman">--</div>
+      <div class="market-change neutral">Oriente Médio</div>
+    </div>
+
+    <div class="market-card">
+      <div class="market-name">URALS</div>
+      <div class="market-value" id="oilUrals">--</div>
+      <div class="market-change neutral">Rússia</div>
+    </div>
+
+    <div class="market-card">
+      <div class="market-name">OPEC BASKET</div>
+      <div class="market-value" id="oilOpec">--</div>
+      <div class="market-change neutral">Cesta da OPEP</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="card-title">📈 Tendência do petróleo</div>
+    <div id="oilTrend" class="empty-message">
+      Aguardando dados históricos para avaliar a tendência.
+    </div>
+    <p class="status-text">
+      Uma tendência calculada a partir de preços históricos não é uma
+      previsão garantida do mercado.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔎 Fatores que influenciam o petróleo</div>
+    <ul style="padding-left:18px;color:#bdc9db;font-size:12px;line-height:2">
+      <li>Produção e decisões da OPEP+</li>
+      <li>Demanda mundial por energia</li>
+      <li>Estoques de petróleo dos Estados Unidos</li>
+      <li>Guerras e tensões geopolíticas</li>
+      <li>Sanções e restrições comerciais</li>
+      <li>Decisões de grandes produtores</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🇧🇷 Combustíveis no Brasil</div>
+    <p class="status-text">
+      Acompanhe notícias sobre Petrobras, ANP, gasolina, diesel, etanol,
+      refinarias, importações e distribuição.
+    </p>
+    <button class="secondary-button"
+      style="margin-top:12px"
+      onclick="openNewsCategory('combustiveis')">
+      Ver notícias sobre combustíveis →
+    </button>
+  </div>
+
+  <p class="status-text" id="oilUpdated">
+    Última atualização: ainda não realizada.
+  </p>
+
+</section>
+
+<!-- NOTÍCIAS -->
+
+<section class="page" id="page-news">
+
+  <h2 class="section-title">📰 Notícias mundiais</h2>
+  <p class="section-subtitle">
+    Acontecimentos importantes do Brasil e do mundo.
+  </p>
+
+  <div class="card">
+    <div class="form-group">
+      <label for="newsSearch">Pesquisar notícias</label>
+      <input type="search" id="newsSearch"
+        placeholder="Digite um assunto..."
+        oninput="filterNews()">
+    </div>
+
+    <div class="news-filter" id="newsFilters">
+      <button class="filter-button active"
+        onclick="selectNewsCategory('todas',this)">Todas</button>
+      <button class="filter-button"
+        onclick="selectNewsCategory('brasil',this)">Brasil</button>
+      <button class="filter-button"
+        onclick="selectNewsCategory('mundo',this)">Mundo</button>
+      <button class="filter-button"
+        onclick="selectNewsCategory('economia',this)">Economia</button>
+      <button class="filter-button"
+        onclick="selectNewsCategory('politica',this)">Política</button>
+      <button class="filter-button"
+        onclick="selectNewsCategory('guerras',this)">Conflitos</button>
+      <button class="filter-button"
+        onclick="selectNewsCategory('combustiveis',this)">Combustíveis</button>
+    </div>
+
+    <button class="action-button" onclick="loadNews()">
+      ↻ Buscar notícias
+    </button>
+  </div>
+
+  <div id="newsList">
+    <div class="empty-message">
+      As notícias aparecerão aqui após a consulta às fontes.
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="status-text">
+      As notícias serão apresentadas com a fonte original e link para
+      leitura completa. A disponibilidade depende das fontes externas.
+    </p>
+  </div>
+
+</section>
+
+<!-- TECNOLOGIA -->
+
+<section class="page" id="page-tech">
+
+  <h2 class="section-title">💻 Tecnologia e inovação</h2>
+  <p class="section-subtitle">
+    Descobertas, desenvolvimento e novidades tecnológicas.
+  </p>
+
+  <div class="news-filter">
+    <button class="filter-button active"
+      onclick="loadTechCategory('chips',this)">Chips</button>
+    <button class="filter-button"
+      onclick="loadTechCategory('android',this)">Android</button>
+    <button class="filter-button"
+      onclick="loadTechCategory('games',this)">Videogames</button>
+    <button class="filter-button"
+      onclick="loadTechCategory('software',this)">Software</button>
+    <button class="filter-button"
+      onclick="loadTechCategory('ia',this)">Inteligência artificial</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      🔬 Acompanhar desenvolvimento tecnológico
+    </div>
+    <p class="status-text">
+      Notícias sobre semicondutores, processadores, sistemas operacionais,
+      consoles, aplicativos, inteligência artificial e segurança digital.
+    </p>
+    <button class="action-button"
+      style="margin-top:12px"
+      onclick="loadNews()">
+      ↻ Atualizar notícias
+    </button>
+  </div>
+
+  <div id="techNews">
+    <div class="tech-card">
+      <h3>🧠 Processadores e semicondutores</h3>
+      <p>
+        Intel, AMD, NVIDIA, Qualcomm, Apple, TSMC e novas tecnologias
+        de fabricação de chips.
+      </p>
+    </div>
+
+    <div class="tech-card">
+      <h3>📱 Android e smartphones</h3>
+      <p>
+        Novas versões do Android, atualizações, segurança e
+        processadores móveis.
+      </p>
+    </div>
+
+    <div class="tech-card">
+      <h3>🎮 Videogames</h3>
+      <p>
+        Xbox, PlayStation, consoles, jogos, gráficos e serviços digitais.
+      </p>
+    </div>
+
+    <div class="tech-card">
+      <h3>🖥️ Software</h3>
+      <p>
+        Windows, Linux, programação, aplicativos e ferramentas de IA.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+</main>
+<!-- FAVORITOS -->
+
+<section class="page" id="page-favorites">
+
+  <h2 class="section-title">⭐ Favoritos</h2>
+  <p class="section-subtitle">
+    Notícias e informações que você deseja acompanhar.
+  </p>
+
+  <div id="favoritesList">
+    <div class="empty-message">
+      Você ainda não adicionou favoritos.
+    </div>
+  </div>
+
+  <button class="secondary-button"
+    onclick="clearFavorites()">
+    Limpar favoritos
+  </button>
+
+</section>
+
+<!-- CONFIGURAÇÕES -->
+
+<section class="page" id="page-settings">
+
+  <h2 class="section-title">⚙️ Configurações</h2>
+  <p class="section-subtitle">
+    Personalize o funcionamento da Central Mundial.
+  </p>
+
+  <div class="card">
+    <div class="card-title">🌐 Conexão e atualizações</div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Atualização automática</strong>
+        <br>
+        <span>Atualizar dados periodicamente enquanto aberto</span>
+      </div>
+      <input type="checkbox" class="toggle"
+        id="autoUpdate" checked>
+    </div>
+
+    <div class="form-group" style="margin-top:15px">
+      <label for="updateInterval">Intervalo de atualização</label>
+      <select id="updateInterval">
+        <option value="5">A cada 5 minutos</option>
+        <option value="15" selected>A cada 15 minutos</option>
+        <option value="30">A cada 30 minutos</option>
+        <option value="60">A cada 1 hora</option>
+      </select>
+    </div>
+
+    <button class="action-button"
+      onclick="saveSettings()">
+      Salvar configurações
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🛢️ Fonte de dados do petróleo</div>
+
+    <p class="status-text" style="margin-bottom:12px">
+      Algumas cotações de petróleo exigem uma chave de API.
+      Configure uma fonte compatível para habilitar a consulta.
+    </p>
+
+    <div class="form-group">
+      <label for="oilApiKey">Chave da API de petróleo</label>
+      <input type="password" id="oilApiKey"
+        placeholder="Cole sua chave de API">
+    </div>
+
+    <button class="secondary-button"
+      onclick="saveSettings()">
+      Salvar chave neste aparelho
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔔 Alertas de mercado</div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Alerta de variação do dólar</strong>
+        <br>
+        <span>Acompanhar mudanças expressivas</span>
+      </div>
+      <input type="checkbox" class="toggle"
+        id="alertDollar">
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Alerta de petróleo</strong>
+        <br>
+        <span>Acompanhar alterações de preço</span>
+      </div>
+      <input type="checkbox" class="toggle"
+        id="alertOil">
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Notícias importantes</strong>
+        <br>
+        <span>Notificações de notícias urgentes</span>
+      </div>
+      <input type="checkbox" class="toggle"
+        id="alertNews">
+    </div>
+
+    <p class="status-text" style="margin-top:12px">
+      Os alertas dentro do aplicativo funcionam enquanto ele está aberto.
+      Notificações mesmo com o aplicativo fechado exigem integração
+      adicional com o Android ou um serviço de notificações.
+    </p>
+
+    <button class="action-button"
+      style="margin-top:12px"
+      onclick="saveSettings()">
+      Salvar alertas
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📱 Sobre o aplicativo</div>
+    <p class="status-text">
+      Central Mundial<br>
+      Notícias, economia, petróleo e tecnologia.<br>
+      Versão 1.0
+    </p>
+    <hr class="divider">
+    <p class="status-text" id="appConnectionInfo">
+      Verificando conexão...
+    </p>
+  </div>
+
+</section>
+
+<!-- MENU INFERIOR -->
+
+<nav class="bottom-nav">
+  <button class="nav-button active"
+    onclick="showPage('home',this)">
+    <span class="nav-icon">🏠</span>
+    <span>Início</span>
+  </button>
+
+  <button class="nav-button"
+    onclick="showPage('currency',this)">
+    <span class="nav-icon">💱</span>
+    <span>Moedas</span>
+  </button>
+
+  <button class="nav-button"
+    onclick="showPage('oil',this)">
+    <span class="nav-icon">🛢️</span>
+    <span>Petróleo</span>
+  </button>
+
+  <button class="nav-button"
+    onclick="showPage('news',this)">
+    <span class="nav-icon">📰</span>
+    <span>Notícias</span>
+  </button>
+
+  <button class="nav-button"
+    onclick="showPage('tech',this)">
+    <span class="nav-icon">💻</span>
+    <span>Tecnologia</span>
+  </button>
+</nav>
+
+<!-- MENSAGEM DE AVISO -->
+
+<div id="toast" style="
+  position:fixed;
+  bottom:85px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#263b5e;
+  color:white;
+  padding:12px 17px;
+  border-radius:10px;
+  font-size:12px;
+  z-index:200;
+  display:none;
+  max-width:90%;
+  text-align:center;
+"></div>
+
+<script>
+
+/* =====================================
+   CENTRAL MUNDIAL - JAVASCRIPT
+   ===================================== */
+
+"use strict";
+
+const API_CURRENCY =
+  "https://economia.awesomeapi.com.br/json/last/";
+
+const CURRENCIES = [
+  {code:"USD",pair:"USD-BRL"},
+  {code:"EUR",pair:"EUR-BRL"},
+  {code:"ARS",pair:"ARS-BRL"},
+  {code:"CNY",pair:"CNY-BRL"},
+  {code:"JPY",pair:"JPY-BRL"}
+];
+
+let currencyData = {};
+let oilData = {};
+let newsData = [];
+let favorites = [];
+let currentNewsCategory = "todas";
+let currentTechCategory = "chips";
+let updateTimer = null;
+
+function getElement(id) {
+  return document.getElementById(id);
+}
+
+function money(value, digits=4) {
+  if (!Number.isFinite(Number(value))) return "--";
+
+  return Number(value).toLocaleString("pt-BR",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:digits
+  });
+}
+
+function dateTime() {
+  return new Date().toLocaleString("pt-BR");
+}
+
+function toast(message) {
+  const el = getElement("toast");
+  el.textContent = message;
+  el.style.display = "block";
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(()=>{
+    el.style.display = "none";
+  },3000);
+}
+
+/* NAVEGAÇÃO */
+
+function showPage(name,button) {
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  const page = getElement("page-"+name);
+
+  if (!page) return;
+
+  page.classList.add("active");
+
+  document.querySelectorAll(".nav-button").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+    const nav = document.querySelector(
+      '.nav-button[onclick*="showPage(\\''+name+'\\'"]'
+    );
+    if (nav) nav.classList.add("active");
+  }
+
+  if (name === "favorites") renderFavorites();
+  if (name === "settings") loadSettingsIntoForm();
+}
+
+/* DATA E INTERNET */
+
+function updateClock() {
+  getElement("currentDate").textContent =
+    new Date().toLocaleDateString("pt-BR",{
+      weekday:"long",
+      day:"2-digit",
+      month:"long",
+      year:"numeric"
+    });
+}
+
+function updateConnection() {
+  const online = navigator.onLine;
+  const el = getElement("connectionStatus");
+
+  el.classList.toggle("online",online);
+  el.classList.toggle("offline",!online);
+
+  getElement("connectionText").textContent =
+    online ? "Conectado" : "Sem internet";
+
+  getElement("appConnectionInfo").textContent =
+    online
+    ? "O aparelho informa que está conectado à internet."
+    : "Sem conexão com a internet. Mostrando os últimos dados salvos, quando disponíveis.";
+}
+
+window.addEventListener("online",()=>{
+  updateConnection();
+  toast("Internet conectada.");
+  refreshAll();
+});
+
+window.addEventListener("offline",()=>{
+  updateConnection();
+  toast("Você está sem internet.");
+});
+
+/* ARMAZENAMENTO */
+
+function saveLocal(key,value) {
+  try {
+    localStorage.setItem(key,JSON.stringify(value));
+  } catch(error) {
+    console.error("Erro ao salvar:",error);
+  }
+}
+
+function readLocal(key,fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch(error) {
+    return fallback;
+  }
+}
+
+favorites = readLocal("cm_favorites",[]);
+</script>
+/* =====================================
+   COTAÇÕES DE MOEDAS
+   ===================================== */
+
+async function loadCurrencies() {
+  if (!navigator.onLine) {
+    restoreCurrencies();
+    getElement("currencyStatus").textContent =
+      "Sem internet. Exibindo os últimos dados salvos.";
+    return;
+  }
+
+  const pairs = CURRENCIES.map(item=>item.pair).join(",");
+
+  getElement("currencyStatus").textContent =
+    "Consultando cotações...";
+
+  try {
+    const response = await fetch(
+      API_CURRENCY + pairs,
+      {cache:"no-store"}
+    );
+
+    if (!response.ok) {
+      throw new Error("Falha na consulta de moedas.");
+    }
+
+    const data = await response.json();
+
+    CURRENCIES.forEach(item=>{
+      const key = item.pair.replace("-","");
+      const quote = data[key];
+
+      if (!quote || !quote.bid) return;
+
+      currencyData[item.code] = {
+        value:Number(quote.bid),
+        variation:Number(quote.pctChange || 0),
+        time:quote.create_date || dateTime()
+      };
+
+      updateCurrencyDisplay(item.code);
+    });
+
+    saveLocal("cm_currency",currencyData);
+    saveLocal("cm_currency_time",dateTime());
+
+    getElement("currencyStatus").textContent =
+      "Cotações consultadas com sucesso.";
+
+    getElement("currencyUpdated").textContent =
+      "Última consulta: "+dateTime();
+
+    getElement("lastUpdate").textContent =
+      "Atualizado: "+dateTime();
+
+    updateMarketSummary();
+
+  } catch(error) {
+    console.error(error);
+    restoreCurrencies();
+
+    getElement("currencyStatus").textContent =
+      "Não foi possível consultar as moedas. Verifique a conexão ou tente novamente.";
+
+    getElement("currencyUpdated").textContent =
+      "Última consulta bem-sucedida: "+
+      (readLocal("cm_currency_time","Não disponível"));
+  }
+}
+
+function updateCurrencyDisplay(code) {
+  const item = currencyData[code];
+
+  if (!item) return;
+
+  const value = "R$ "+money(item.value,6);
+  const variation = item.variation;
+  const sign = variation > 0 ? "+" : "";
+
+  const variationText =
+    sign+money(variation,2)+"%";
+
+  const positive = variation > 0;
+  const negative = variation < 0;
+
+  const home = getElement("home"+code);
+  const detail = getElement("currency"+code);
+
+  if (home) home.textContent = value;
+  if (detail) detail.textContent = value;
+
+  const homeChange = getElement("change"+code);
+  const detailChange = getElement("currencyChange"+code);
+
+  [homeChange,detailChange].forEach(el=>{
+    if (!el) return;
+
+    el.textContent =
+      (positive ? "▲ " : negative ? "▼ " : "● ")+
+      variationText;
+
+    el.className = "market-change "+
+      (positive ? "positive" :
+       negative ? "negative" : "neutral");
+  });
+}
+
+function restoreCurrencies() {
+  currencyData = readLocal("cm_currency",{});
+
+  CURRENCIES.forEach(item=>{
+    updateCurrencyDisplay(item.code);
+  });
+}
+
+/* =====================================
+   PETRÓLEO INTERNACIONAL
+   API ALPHA VANTAGE
+   ===================================== */
+
+async function loadOil() {
+  if (!navigator.onLine) {
+    restoreOil();
+    getElement("oilStatus").textContent =
+      "Sem internet. Exibindo dados anteriores, se disponíveis.";
+    return;
+  }
+
+  const key = getElement("oilApiKey").value.trim() ||
+    readLocal("cm_oil_key","");
+
+  if (!key) {
+    getElement("oilStatus").textContent =
+      "Configure uma chave Alpha Vantage nas configurações para consultar Brent e WTI.";
+
+    restoreOil();
+    return;
+  }
+
+  getElement("oilStatus").textContent =
+    "Consultando mercado de petróleo...";
+
+  try {
+    const results = await Promise.all([
+      fetchOilType("BRENT",key),
+      fetchOilType("WTI",key)
+    ]);
+
+    oilData = {
+      BRENT:results[0],
+      WTI:results[1],
+      updated:dateTime()
+    };
+
+    updateOilDisplay();
+    saveLocal("cm_oil",oilData);
+
+    getElement("oilStatus").textContent =
+      "Dados recebidos da Alpha Vantage. Verifique a data da cotação.";
+    getElement("oilUpdated").textContent =
+      "Última consulta: "+dateTime();
+
+    calculateOilTrend();
+
+  } catch(error) {
+    console.error(error);
+    restoreOil();
+
+    getElement("oilStatus").textContent =
+      "Não foi possível consultar o petróleo. Verifique a chave e os limites da API.";
+  }
+}
+
+async function fetchOilType(type,key) {
+  const url =
+    "https://www.alphavantage.co/query?function="+
+    type+"&interval=daily&apikey="+encodeURIComponent(key);
+
+  const response = await fetch(url,{cache:"no-store"});
+
+  if (!response.ok) {
+    throw new Error("Falha ao consultar "+type);
+  }
+
+  const data = await response.json();
+
+  if (data.Note || data.Information || data["Error Message"]) {
+    throw new Error(
+      data.Note || data.Information || data["Error Message"]
+    );
+  }
+
+  if (!Array.isArray(data.data) || !data.data.length) {
+    throw new Error("Sem dados para "+type);
+  }
+
+  const valid = data.data.find(item=>
+    item.value !== "." &&
+    Number.isFinite(Number(item.value))
+  );
+
+  if (!valid) throw new Error("Preço indisponível.");
+
+  return {
+    value:Number(valid.value),
+    date:valid.date,
+    unit:"USD/barril"
+  };
+}
+
+function updateOilDisplay() {
+  ["BRENT","WTI"].forEach(type=>{
+    const item = oilData[type];
+
+    if (!item) return;
+
+    const formatted =
+      "US$ "+money(item.value,2);
+
+    if (type==="BRENT") {
+      getElement("homeBrent").textContent = formatted;
+      getElement("oilBrent").textContent = formatted;
+      getElement("oilBrentChange").textContent =
+        "Data da cotação: "+item.date;
+    }
+
+    if (type==="WTI") {
+      getElement("homeWTI").textContent = formatted;
+      getElement("oilWTI").textContent = formatted;
+      getElement("oilWTIChange").textContent =
+        "Data da cotação: "+item.date;
+    }
+  });
+
+  ["oilDubai","oilOman","oilUrals","oilOpec"].forEach(id=>{
+    getElement(id).textContent = "--";
+  });
+}
+
+function restoreOil() {
+  oilData = readLocal("cm_oil",{});
+  updateOilDisplay();
+
+  if (oilData.updated) {
+    getElement("oilUpdated").textContent =
+      "Últimos dados salvos: "+oilData.updated;
+  }
+}
+
+function calculateOilTrend() {
+  const brent = oilData.BRENT;
+
+  if (!brent) return;
+
+  getElement("oilTrend").textContent =
+    "Último preço Brent: US$ "+
+    money(brent.value,2)+
+    " por barril, referente a "+brent.date+
+    ". Para uma tendência confiável, será necessário consultar e comparar uma série histórica.";
+}
+
+/* =====================================
+   NOTÍCIAS AUTOMÁTICAS
+   ===================================== */
+
+const NEWS_QUERIES = {
+  brasil:"Brasil últimas notícias",
+  mundo:"notícias internacionais mundo",
+  economia:"economia mercado financeiro Brasil",
+  politica:"política Brasil",
+  guerras:"guerras conflitos internacionais",
+  combustiveis:"Petrobras gasolina diesel petróleo combustíveis",
+  chips:"Intel AMD NVIDIA Qualcomm TSMC novos chips semicondutores",
+  android:"Android Google smartphones atualizações",
+  games:"Xbox PlayStation videogames jogos",
+  software:"software Windows Linux tecnologia",
+  ia:"inteligência artificial tecnologia"
+};
+
+function cleanText(value) {
+  const div = document.createElement("div");
+  div.innerHTML = String(value || "");
+  return (div.textContent || "").trim();
+}
+
+function classifyNews(category) {
+  const map = {
+    brasil:"Brasil",
+    mundo:"Mundo",
+    economia:"Economia",
+    politica:"Política",
+    guerras:"Conflitos",
+    combustiveis:"Combustíveis",
+    chips:"Chips e processadores",
+    android:"Android",
+    games:"Videogames",
+    software:"Software",
+    ia:"Inteligência artificial"
+  };
+
+  return map[category] || "Notícias";
+}
+
+async function fetchNews(category) {
+  const query = NEWS_QUERIES[category];
+
+  if (!query) return [];
+
+  const feed =
+    "https://news.google.com/rss/search?q="+
+    encodeURIComponent(query)+
+    "&hl=pt-BR&gl=BR&ceid=BR:pt-419";
+
+  const url =
+    "https://api.rss2json.com/v1/api.json?rss_url="+
+    encodeURIComponent(feed);
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("Falha ao acessar notícias.");
+  }
+
+  const result = await response.json();
+
+  if (result.status !== "ok") {
+    throw new Error("Fonte de notícias indisponível.");
+  }
+
+  return (result.items || []).map(item=>({
+    title:cleanText(item.title),
+    description:cleanText(item.description),
+    link:item.link,
+    source:cleanText(item.author || "Google Notícias"),
+    date:item.pubDate || "",
+    category:category,
+    id:item.guid || item.link
+  }));
+}
+
+async function loadNews() {
+  if (!navigator.onLine) {
+    newsData = readLocal("cm_news",[]);
+    renderNews();
+    toast("Sem internet. Mostrando notícias salvas.");
+    return;
+  }
+
+  getElement("newsList").innerHTML =
+    '<div class="loading">Buscando notícias...</div>';
+
+  getElement("homeNews").innerHTML =
+    '<div class="loading">Atualizando manchetes...</div>';
+
+  const categories = [
+    "brasil","mundo","economia","politica",
+    "guerras","combustiveis"
+  ];
+
+  try {
+    const results = await Promise.all(
+      categories.map(category=>fetchNews(category))
+    );
+
+    newsData = results.flat();
+
+    saveLocal("cm_news",newsData);
+
+    renderNews();
+    renderHomeNews();
+
+  } catch(error) {
+    console.error(error);
+
+    newsData = readLocal("cm_news",[]);
+    renderNews();
+    renderHomeNews();
+
+    if (!newsData.length) {
+      getElement("newsList").innerHTML =
+        '<div class="error-message">Não foi possível carregar notícias. Verifique a internet e tente novamente.</div>';
+    }
+  }
+}
+
+/* =====================================
+   EXIBIÇÃO SEGURA DAS NOTÍCIAS
+   ===================================== */
+
+function createNewsElement(item) {
+  const article = document.createElement("article");
+  article.className = "news-item";
+
+  const category = document.createElement("div");
+  category.className = "news-category";
+  category.textContent = classifyNews(item.category);
+
+  const title = document.createElement("h3");
+  title.textContent = item.title;
+
+  const description = document.createElement("p");
+  description.textContent =
+    item.description.slice(0,350) ||
+    "Acesse a publicação original para ler mais informações.";
+
+  const footer = document.createElement("div");
+  footer.className = "news-footer";
+
+  const source = document.createElement("span");
+  source.className = "small-text";
+  source.textContent =
+    item.source+" • "+formatNewsDate(item.date);
+
+  const link = document.createElement("a");
+  link.className = "news-link";
+  link.textContent = "Ler notícia ↗";
+  link.href = item.link;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+
+  const favorite = document.createElement("button");
+  favorite.className = "secondary-button";
+  favorite.textContent =
+    favorites.some(f=>f.id===item.id) ? "★ Salvo" : "☆ Favoritar";
+
+  favorite.onclick = ()=>{
+    toggleFavorite(item);
+    favorite.textContent =
+      favorites.some(f=>f.id===item.id) ? "★ Salvo" : "☆ Favoritar";
+  };
+
+  footer.append(source,link,favorite);
+  article.append(category,title,description,footer);
+
+  return article;
+}
+
+function formatNewsDate(value) {
+  if (!value) return "Data não informada";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return value;
+
+  return date.toLocaleDateString("pt-BR");
+}
+
+function renderNews() {
+  const list = getElement("newsList");
+  list.replaceChildren();
+
+  let filtered = newsData.filter(item=>{
+    return currentNewsCategory==="todas" ||
+      item.category===currentNewsCategory;
+  });
+
+  const search = getElement("newsSearch").value
+    .toLowerCase().trim();
+
+  if (search) {
+    filtered = filtered.filter(item=>
+      (item.title+" "+item.description)
+        .toLowerCase().includes(search)
+    );
+  }
+
+  if (!filtered.length) {
+    list.innerHTML =
+      '<div class="empty-message">Nenhuma notícia encontrada nesta categoria.</div>';
+    return;
+  }
+
+  filtered.slice(0,60).forEach(item=>{
+    list.appendChild(createNewsElement(item));
+  });
+}
+
+function renderHomeNews() {
+  const box = getElement("homeNews");
+  box.replaceChildren();
+
+  const items = newsData.slice(0,4);
+
+  if (!items.length) {
+    box.innerHTML =
+      '<div class="empty-message">Nenhuma notícia disponível.</div>';
+    return;
+  }
+
+  items.forEach(item=>{
+    const article = document.createElement("div");
+    article.className = "news-item";
+
+    const category = document.createElement("div");
+    category.className = "news-category";
+    category.textContent = classifyNews(item.category);
+
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+
+    const link = document.createElement("a");
+    link.href = item.link;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "news-link";
+    link.textContent = "Ler notícia ↗";
+
+    article.append(category,title,link);
+    box.appendChild(article);
+  });
+}
+
+function selectNewsCategory(category,button) {
+  currentNewsCategory = category;
+
+  document.querySelectorAll("#newsFilters .filter-button")
+    .forEach(item=>item.classList.remove("active"));
+
+  if (button) button.classList.add("active");
+
+  renderNews();
+}
+
+function filterNews() {
+  renderNews();
+}
+
+function openNewsCategory(category) {
+  showPage("news");
+
+  currentNewsCategory = category;
+
+  document.querySelectorAll("#newsFilters .filter-button")
+    .forEach(item=>{
+      item.classList.toggle(
+        "active",
+        item.textContent.toLowerCase().includes(category)
+      );
+    });
+
+  renderNews();
+}
+
+/* =====================================
+   TECNOLOGIA
+   ===================================== */
+
+async function loadTechCategory(category,button) {
+  currentTechCategory = category;
+
+  document.querySelectorAll("#page-tech .filter-button")
+    .forEach(item=>item.classList.remove("active"));
+
+  if (button) button.classList.add("active");
+
+  const box = getElement("techNews");
+
+  box.innerHTML =
+    '<div class="loading">Buscando notícias de tecnologia...</div>';
+
+  if (!navigator.onLine) {
+    box.innerHTML =
+      '<div class="error-message">Sem internet para buscar novas notícias.</div>';
+    return;
+  }
+
+  try {
+    const items = await fetchNews(category);
+
+    box.replaceChildren();
+
+    if (!items.length) {
+      box.innerHTML =
+        '<div class="empty-message">Nenhuma notícia encontrada.</div>';
+      return;
+    }
+
+    items.forEach(item=>{
+      box.appendChild(createNewsElement(item));
+    });
+
+    const existing = readLocal("cm_news",[]);
+    const combined = [
+      ...items,
+      ...existing.filter(old=>
+        !items.some(item=>item.id===old.id)
+      )
+    ];
+
+    saveLocal("cm_news",combined);
+
+  } catch(error) {
+    console.error(error);
+
+    box.innerHTML =
+      '<div class="error-message">Não foi possível carregar esta categoria. Tente novamente.</div>';
+  }
+}
+
+/* =====================================
+   FAVORITOS
+   ===================================== */
+
+function toggleFavorite(item) {
+  const index = favorites.findIndex(f=>f.id===item.id);
+
+  if (index>=0) {
+    favorites.splice(index,1);
+    toast("Favorito removido.");
+  } else {
+    favorites.push(item);
+    toast("Notícia adicionada aos favoritos.");
+  }
+
+  saveLocal("cm_favorites",favorites);
+  renderFavorites();
+}
+
+function renderFavorites() {
+  const box = getElement("favoritesList");
+  box.replaceChildren();
+
+  if (!favorites.length) {
+    box.innerHTML =
+      '<div class="empty-message">Você ainda não adicionou favoritos.</div>';
+    return;
+  }
+
+  favorites.forEach(item=>{
+    box.appendChild(createNewsElement(item));
+  });
+}
+
+function clearFavorites() {
+  if (!favorites.length) return;
+
+  if (!confirm("Deseja realmente apagar todos os favoritos?")) {
+    return;
+  }
+
+  favorites = [];
+  saveLocal("cm_favorites",favorites);
+  renderFavorites();
+  toast("Favoritos apagados.");
+}
+
+/* =====================================
+   RESUMO DO MERCADO
+   ===================================== */
+
+function updateMarketSummary() {
+  const dollar = currencyData.USD;
+
+  if (!dollar) return;
+
+  const direction =
+    dollar.variation > 0 ? "subiu" :
+    dollar.variation < 0 ? "caiu" : "ficou estável";
+
+  getElement("marketSummary").textContent =
+    "O dólar está cotado em R$ "+
+    money(dollar.value,4)+
+    ". Na variação informada pela fonte, o dólar "+
+    direction+" "+
+    money(Math.abs(dollar.variation),2)+
+    "% no período de referência. Consulte as demais abas para acompanhar petróleo e notícias.";
+}
+
+/* =====================================
+   CONFIGURAÇÕES
+   ===================================== */
+
+function loadSettingsIntoForm() {
+  const settings = readLocal("cm_settings",{
+    autoUpdate:true,
+    interval:15,
+    alertDollar:false,
+    alertOil:false,
+    alertNews:false
+  });
+
+  getElement("autoUpdate").checked = settings.autoUpdate;
+  getElement("updateInterval").value = settings.interval;
+  getElement("alertDollar").checked = settings.alertDollar;
+  getElement("alertOil").checked = settings.alertOil;
+  getElement("alertNews").checked = settings.alertNews;
+
+  getElement("oilApiKey").value =
+    readLocal("cm_oil_key","");
+}
+
+function saveSettings() {
+  const settings = {
+    autoUpdate:getElement("autoUpdate").checked,
+    interval:Number(getElement("updateInterval").value),
+    alertDollar:getElement("alertDollar").checked,
+    alertOil:getElement("alertOil").checked,
+    alertNews:getElement("alertNews").checked
+  };
+
+  saveLocal("cm_settings",settings);
+
+  const key = getElement("oilApiKey").value.trim();
+
+  if (key) {
+    saveLocal("cm_oil_key",key);
+  }
+
+  configureAutoUpdate();
+
+  toast("Configurações salvas neste aparelho.");
+}
+
+/* =====================================
+   ATUALIZAÇÃO AUTOMÁTICA
+   ===================================== */
+
+function configureAutoUpdate() {
+  clearInterval(updateTimer);
+
+  const settings = readLocal("cm_settings",{
+    autoUpdate:true,
+    interval:15
+  });
+
+  if (!settings.autoUpdate) return;
+
+  const minutes = Math.max(
+    5,
+    Math.min(60,Number(settings.interval)||15)
+  );
+
+  updateTimer = setInterval(()=>{
+    if (document.visibilityState==="visible" && navigator.onLine) {
+      loadCurrencies();
+      loadNews();
+    }
+  },minutes*60*1000);
+}
+
+/* =====================================
+   ATUALIZAÇÃO GERAL
+   ===================================== */
+
+async function refreshAll() {
+  if (!navigator.onLine) {
+    updateConnection();
+    restoreCurrencies();
+    restoreOil();
+    newsData = readLocal("cm_news",[]);
+    renderNews();
+    renderHomeNews();
+    toast("Sem internet. Dados salvos exibidos quando disponíveis.");
+    return;
+  }
+
+  toast("Atualizando informações...");
+
+  await Promise.allSettled([
+    loadCurrencies(),
+    loadOil(),
+    loadNews()
+  ]);
+
+  getElement("lastUpdate").textContent =
+    "Última atualização: "+dateTime();
+}
+
+/* =====================================
+   INICIALIZAÇÃO
+   ===================================== */
+
+function initializeApp() {
+  updateClock();
+  updateConnection();
+
+  restoreCurrencies();
+  restoreOil();
+
+  newsData = readLocal("cm_news",[]);
+  renderNews();
+  renderHomeNews();
+  renderFavorites();
+
+  loadSettingsIntoForm();
+  configureAutoUpdate();
+
+  if (navigator.onLine) {
+    refreshAll();
+  }
+
+  setInterval(updateClock,60000);
+}
+
+document.addEventListener("DOMContentLoaded",initializeApp);
+
+</script>
+
+</body>
+</html>
